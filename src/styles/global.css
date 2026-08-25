@@ -15,6 +15,8 @@
   --bg-grid-secondary: rgba(148, 163, 184, 0.08);
   --bg-grid-dot: rgba(148, 163, 184, 0.12);
 
+  --header-bg: rgba(13, 17, 23, 0.82);
+
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
@@ -28,13 +30,34 @@
   --space-5: 4.5rem;
 }
 
+/* Light theme -- toggled via [data-theme] on <html>, set by the inline
+   head script (to avoid a flash of the wrong theme) and by the header's
+   theme-toggle button. */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f7f9fb;
+  --color-bg-raised: #ffffff;
+  --color-border: #e1e6eb;
+  --color-text: #10151a;
+  --color-text-muted: #47525c;
+  --color-text-faint: #6b7580;
+  --color-accent: #0f9488;
+  --color-accent-strong: #0b7a70;
+
+  --bg-grid-primary: rgba(15, 23, 42, 0.07);
+  --bg-grid-secondary: rgba(15, 23, 42, 0.035);
+  --bg-grid-dot: rgba(15, 23, 42, 0.06);
+
+  --header-bg: rgba(247, 249, 251, 0.82);
+}
+
 * {
   box-sizing: border-box;
 }
 
 html {
   background: var(--color-bg);
-  color-scheme: dark;
 }
 
 body {
@@ -53,6 +76,7 @@ body {
   line-height: 1.6;
   font-size: 1.05rem;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 main {
@@ -465,7 +489,8 @@ p {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(13, 17, 23, 0.82);
+  background: var(--header-bg);
+  transition: background-color 0.2s ease;
   backdrop-filter: saturate(150%) blur(8px);
   -webkit-backdrop-filter: saturate(150%) blur(8px);
 }
@@ -518,6 +543,51 @@ p {
   border-color: var(--color-accent);
   color: var(--color-accent-strong);
   transform: translateY(-1px);
+}
+
+.icon-btn.theme-toggle {
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme="light"] .theme-toggle .icon-moon {
+  display: inline-flex;
+}
+
+/* Brand-colored social buttons, same treatment as portfolio.hagzag.com */
+.icon-btn.icon-github {
+  background: #181717;
+  border-color: #181717;
+  color: #ffffff;
+}
+
+.icon-btn.icon-github:hover,
+.icon-btn.icon-github:focus-visible {
+  background: #2d2d2d;
+  border-color: #2d2d2d;
+  color: #ffffff;
+}
+
+.icon-btn.icon-linkedin {
+  background: #0a66c2;
+  border-color: #0a66c2;
+  color: #ffffff;
+}
+
+.icon-btn.icon-linkedin:hover,
+.icon-btn.icon-linkedin:focus-visible {
+  background: #0b5cad;
+  border-color: #0b5cad;
+  color: #ffffff;
 }
 
 .site-footer {
@@ -590,6 +660,53 @@ p {
   color: var(--color-text-muted);
   margin: 0;
   max-width: 38rem;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(200px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--color-text-muted);
+  margin: 0 0 1em;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-bg-raised) 88%, transparent);
+}
+
+.about-fact dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-faint);
+  margin: 0 0 0.2em;
+}
+
+.about-fact dd {
+  margin: 0;
+  font-weight: 550;
+  color: var(--color-text);
+}
+
+@media (max-width: 40rem) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Blog post page */

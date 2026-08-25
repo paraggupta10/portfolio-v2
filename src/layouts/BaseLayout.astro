@@ -32,6 +32,27 @@ const personJsonLd = {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (function () {
+        function applyStoredTheme(root) {
+          try {
+            var stored = localStorage.getItem("theme");
+            root.setAttribute("data-theme", stored === "light" ? "light" : "dark");
+          } catch (e) {}
+        }
+        applyStoredTheme(document.documentElement);
+        // Astro's <ClientRouter /> swaps in a server-rendered document that
+        // has no data-theme attribute, so a soft navigation would otherwise
+        // reset the theme to default. Re-apply it to the incoming document
+        // before the swap happens (same fix shape as the timeline reveal).
+        if (!window.__themeSwapBound) {
+          window.__themeSwapBound = true;
+          document.addEventListener("astro:before-swap", function (event) {
+            applyStoredTheme(event.newDocument.documentElement);
+          });
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌁</text></svg>" />
     <link rel="canonical" href={canonicalURL} />
