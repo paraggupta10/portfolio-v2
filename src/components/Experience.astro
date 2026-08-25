@@ -93,14 +93,24 @@ const jobs = [
 </section>
 
 <script>
-  const items = document.querySelectorAll("[data-reveal]");
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  // Re-runs on every navigation (initial load AND every subsequent
+  // client-side transition triggered by Astro's <ClientRouter />). A plain
+  // top-level script here would only ever fire once on the very first hard
+  // load -- browsers don't re-execute an already-loaded module -- so any
+  // page reached via a soft transition (e.g. clicking a same-origin nav
+  // link) would leave every [data-reveal] item stuck at its initial
+  // opacity: 0 with no observer ever attached to reveal it.
+  function initTimelineReveal() {
+    const items = document.querySelectorAll("[data-reveal]");
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("is-visible"));
-  } else {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -114,4 +124,6 @@ const jobs = [
     );
     items.forEach((el) => observer.observe(el));
   }
+
+  document.addEventListener("astro:page-load", initTimelineReveal);
 </script>

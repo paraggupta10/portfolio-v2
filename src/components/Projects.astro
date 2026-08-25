@@ -1,7 +1,10 @@
 ---
+const base = import.meta.env.BASE_URL;
+
 const projects = [
   {
     title: "AIOps Root Cause Analysis (Patent Pending)",
+    image: "images/aiops.jpg",
     description:
       "AI-powered system that fuses metrics, logs, and traces into unified structures for intelligent root cause analysis with continuous learning capabilities.",
     tech: ["AI/ML", "Graph Neural Networks", "Bayesian Networks", "Patent"],
@@ -9,6 +12,7 @@ const projects = [
   },
   {
     title: "Kubernetes HA Cluster",
+    image: "images/kubernetes.jpg",
     description:
       "3-master-node highly-available Kubernetes cluster on CentOS: etcd clustering, Flannel overlay networking, and leader-election for the control plane. Documented in a published blog post.",
     tech: ["Kubernetes", "CentOS", "Docker", "etcd", "Flannel"],
@@ -21,6 +25,7 @@ const projects = [
   },
   {
     title: "Infrastructure as Code",
+    image: "images/terraform.jpg",
     description:
       "Published, public Terraform module that declaratively manages MongoDB collection indexes from a YAML file - filling a real gap left by the official Atlas provider - with unit tests, a live-database integration test, and CI on every push.",
     tech: ["Terraform", "Python", "MongoDB", "GitHub Actions"],
@@ -31,6 +36,7 @@ const projects = [
   },
   {
     title: "Distributed Tracing Platform Rollout",
+    image: "images/monitoring.jpg",
     description:
       "Built the reference implementation and onboarding runbook for zero-code distributed tracing across a Java microservices platform, adopted org-wide as the standard integration pattern.",
     tech: ["OpenTelemetry", "Kubernetes", "Grafana Tempo", "GitOps"],
@@ -38,6 +44,7 @@ const projects = [
   },
   {
     title: "Cortex VM Analyzer",
+    image: "images/cortex-vm.jpg",
     description:
       "AI-augmented observability demo: synthetic VM metrics, rule-based anomaly detection, and an LLM-generated diagnostic narrative with an offline fallback, in an interactive Streamlit dashboard.",
     tech: ["Python", "Streamlit", "OpenAI API", "Docker"],
@@ -45,6 +52,7 @@ const projects = [
   },
   {
     title: "Lens: Multi-Agent Monitoring Assistant",
+    image: "images/ansible_automation.svg",
     description:
       "Natural-language investigation console over synthetic telemetry: coordinator routing, dual basic/expert model tiers, and autonomous cross-agent collaboration, with a full offline rule-based fallback.",
     tech: ["Python", "Streamlit", "OpenAI API", "Multi-Agent"],
@@ -52,6 +60,7 @@ const projects = [
   },
   {
     title: "Cloud Cost Optimization",
+    image: "images/cost-optimization.jpg",
     description:
       "Tools and strategies for cloud cost management with automatic resource scheduling and right-sizing.",
     tech: ["AWS", "CloudWatch", "Lambda", "Python"],
@@ -68,22 +77,27 @@ const projects = [
       {
         projects.map((project) => (
           <div class="project-card">
-            <h3 class="project-title">{project.title}</h3>
-            <p class="project-desc">{project.description}</p>
-            <ul class="project-tech">
-              {project.tech.map((t) => <li>{t}</li>)}
-            </ul>
-            {project.links.length > 0 ? (
-              <div class="project-links">
-                {project.links.map((link) => (
-                  <a href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.label} &rarr;
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <p class="project-no-link">No public link — no external evidence available</p>
-            )}
+            <div class="project-card-img">
+              <img src={`${base}${project.image}`} alt={project.title} loading="lazy" />
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">{project.title}</h3>
+              <p class="project-desc">{project.description}</p>
+              <ul class="project-tech">
+                {project.tech.map((t) => <li>{t}</li>)}
+              </ul>
+              {project.links.length > 0 ? (
+                <div class="project-links">
+                  {project.links.map((link) => (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label} &rarr;
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <p class="project-no-link">No public link — no external evidence available</p>
+              )}
+            </div>
           </div>
         ))
       }
