@@ -14,11 +14,11 @@ cause keeps landing in the same place: a resource bottleneck, a memory
 leak in one specific process, or some other infra-level issue -- not
 something you'd ever find by immediately diving into application logs.
 
-Cortex VM Analyzer is a demo built around that exact workflow: compare
-a suspect host's metrics against a healthy peer running the identical
-workload, at both the VM level and the process level, and use AI-based
-analysis to say which specific process is responsible before anyone
-starts application-level debugging.
+Cortex VM Analyzer is built around that exact workflow: comparing a
+suspect host's metrics against a healthy peer running the identical
+workload, at both the VM level and the process level, and using
+AI-based analysis to say which specific process is responsible before
+anyone starts application-level debugging.
 
 ## Comparing more than just the VM
 
@@ -29,7 +29,7 @@ four background processes can have identical VM-level memory usage
 while one of those four processes is quietly leaking and another is
 quietly shrinking to compensate.
 
-So every host in this demo runs the same fictional set of processes,
+So every host here runs the same fictional set of processes,
 and every analysis tracks each process's CPU, resident memory, and file
 descriptor count alongside the VM-level metrics. Comparing "the same
 process" across a healthy and an unhealthy host is what actually
@@ -46,7 +46,7 @@ legitimately small one might be leaking from 150MB. The sharper signal
 is growth: does this process's memory climb over the analysis window,
 regardless of where it started? That's a much more direct match for
 what a memory leak actually looks like, and it's the check that catches
-the leak scenarios in this demo well before a static threshold would.
+the leak scenarios here well before a static threshold would.
 
 ## AI-based analysis over both layers at once
 
