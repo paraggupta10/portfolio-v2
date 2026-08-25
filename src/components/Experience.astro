@@ -1,0 +1,85 @@
+---
+const jobs = [
+  {
+    role: "Computer Scientist II / I",
+    org: "Adobe",
+    period: "Dec 2021 – Present",
+    location: "Noida, India",
+    bullets: [
+      "Reduced MTTR by 40% by engineering an AI-powered Cortex metrics analyzer for anomaly detection and automated root cause analysis.",
+      "Built an NLP-driven platform that converts natural language commands into executable Ansible playbooks, featuring auto-validation and secure deployments.",
+      "Led tech stack consolidation across environments, achieving $376K in annual cloud savings.",
+      "Developed modular Terraform components that automated multi-environment provisioning, cutting setup time from days to hours.",
+    ],
+  },
+  {
+    role: "Site Reliability Engineer",
+    org: "Media.net",
+    period: "Feb 2021 – Dec 2021",
+    location: "Bangalore, India",
+    bullets: [
+      "Designed and deployed an on-premises Kubernetes cluster as a secure, multi-tenant CaaS platform, enabling teams to onboard quickly.",
+      "Modernized infrastructure monitoring and implemented Service Mesh to enable secure service discovery, and simplify application deployment workflows.",
+    ],
+  },
+  {
+    role: "Senior Engineer DataOps",
+    org: "Tokopedia",
+    period: "Oct 2019 – Feb 2021",
+    location: "Noida, India",
+    bullets: [
+      "Designed a secure hybrid cloud network (GCP + Alibaba) with Vault-based secrets management, granular access controls, and full-stack logging.",
+      "Reduced GCP expenses by 30-40% through workload rightsizing, storage optimization, and VM lifecycle automation.",
+    ],
+  },
+  {
+    role: "Engineer DevOps",
+    org: "Paytm",
+    period: "Dec 2017 – Oct 2019",
+    location: "Noida, India",
+    bullets: [
+      "Built and operated a 4,000-core OpenStack cluster for the payments QA environment, and deployed a 50TB Elasticsearch cluster to manage high-throughput user data.",
+      "Automated infrastructure provisioning and config management using Salt and Ansible, reducing deployment errors by 85%.",
+    ],
+  },
+  {
+    role: "Engineer DevOps",
+    org: "TO THE NEW",
+    period: "Jun 2016 – Dec 2017",
+    location: "Noida, India",
+    bullets: [
+      "Designed and containerized application architecture for GRAILS and Angular apps, implementing CI/CD pipelines with Jenkins and orchestrating deployments using Kubernetes.",
+      "Built HA clusters with automated backups and DR pipelines, and centralized logging with the EFK stack.",
+    ],
+  },
+];
+---
+
+<section class="section" id="experience">
+  <div class="wrapper">
+    <h2 class="section-title">Work Experience</h2>
+
+    {
+      jobs.map((job) => (
+        <div class="job">
+          <div class="job-header">
+            <p class="job-role">{job.role}</p>
+            <span class="job-meta">{job.period} &middot; {job.location}</span>
+          </div>
+          <p class="job-org">{job.org}</p>
+          <ul>
+            {job.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+        </div>
+      ))
+    }
+
+    <div class="job">
+      <div class="job-header">
+        <p class="job-role">B.Tech in Information Technology</p>
+        <span class="job-meta">Aug 2012 – Jun 2016</span>
+      </div>
+      <p class="job-org">UPTU</p>
+    </div>
+  </div>
+</section>

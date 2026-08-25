@@ -1,0 +1,74 @@
+---
+const projects = [
+  {
+    title: "Cortex VM Analyzer",
+    description:
+      "AI-augmented observability demo: synthetic VM metrics, rule-based anomaly detection, and an LLM-generated diagnostic narrative with an offline fallback, in an interactive Streamlit dashboard.",
+    tech: ["Python", "Streamlit", "OpenAI API", "Docker"],
+    links: [{ label: "View Code", href: "https://github.com/paraggupta10/cortex-vm-analyzer" }],
+  },
+  {
+    title: "Lens: Multi-Agent Monitoring Assistant",
+    description:
+      "Natural-language investigation console over synthetic telemetry: coordinator routing, dual basic/expert model tiers, and autonomous cross-agent collaboration, with a full offline rule-based fallback.",
+    tech: ["Python", "Streamlit", "OpenAI API", "Multi-Agent"],
+    links: [{ label: "View Code", href: "https://github.com/paraggupta10/lens" }],
+  },
+  {
+    title: "Infrastructure as Code",
+    description:
+      "Published, public Terraform module that declaratively manages MongoDB collection indexes from a YAML file - filling a real gap left by the official Atlas provider - with unit tests, a live-database integration test, and CI on every push.",
+    tech: ["Terraform", "Python", "MongoDB", "GitHub Actions"],
+    links: [
+      { label: "View Code", href: "https://github.com/paraggupta10/terraform-mongodbatlas-indexes" },
+      { label: "Terraform Registry", href: "https://registry.terraform.io/modules/paraggupta10/indexes/mongodbatlas/latest" },
+    ],
+  },
+  {
+    title: "Kubernetes HA Cluster",
+    description:
+      "3-master-node highly-available Kubernetes cluster on CentOS: etcd clustering, Flannel overlay networking, and leader-election for the control plane. Documented in a published blog post.",
+    tech: ["Kubernetes", "CentOS", "Docker", "etcd", "Flannel"],
+    links: [
+      {
+        label: "Read the Blog Post",
+        href: "https://www.tothenew.com/blog/how-to-setup-kubernetes-master-ha-on-centos/",
+      },
+    ],
+  },
+  {
+    title: "Distributed Tracing Platform Rollout",
+    description:
+      "Built the reference implementation and onboarding runbook for zero-code distributed tracing across a Java microservices platform, adopted org-wide as the standard integration pattern.",
+    tech: ["OpenTelemetry", "Kubernetes", "Grafana Tempo", "GitOps"],
+    links: [],
+  },
+];
+---
+
+<section class="section" id="projects">
+  <div class="wrapper">
+    <h2 class="section-title">Projects</h2>
+
+    {
+      projects.map((project) => (
+        <div class="project">
+          <h3 class="project-title">{project.title}</h3>
+          <p class="project-desc">{project.description}</p>
+          <p class="project-tech">{project.tech.join(" · ")}</p>
+          {project.links.length > 0 ? (
+            <div class="project-links">
+              {project.links.map((link) => (
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label} &rarr;
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p class="project-no-link">No public link — internal rollout, no external evidence available</p>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>

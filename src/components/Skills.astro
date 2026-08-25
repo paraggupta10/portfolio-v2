@@ -1,0 +1,67 @@
+---
+const primary = [
+  "Python",
+  "Kubernetes",
+  "Docker",
+  "Terraform",
+  "AWS",
+  "GCP",
+  "Ansible",
+  "Streamlit",
+  "OpenAI API",
+  "SQLite",
+  "Prometheus/Grafana-style observability",
+  "etcd",
+  "CentOS",
+  "Flannel",
+];
+
+const secondary = [
+  "Azure",
+  "Alibaba Cloud",
+  "OpenStack",
+  "Puppet",
+  "SaltStack",
+  "Jenkins",
+  "ArgoCD",
+  "Airflow",
+  "Kafka",
+  "Redis",
+  "ELK Stack",
+  "Vault",
+  "Istio",
+  "API Gateway",
+  "OpenVPN",
+  "Jaeger",
+  "OpenTelemetry",
+  "New Relic",
+  "Splunk",
+  "MySQL",
+  "PostgreSQL",
+  "MongoDB",
+  "Aerospike",
+  "Linux (Ubuntu/CentOS) administration",
+  "KVM/QEMU/Libvirt",
+  "Networking/DNS/SSH/system hardening",
+];
+---
+
+<section class="section" id="skills">
+  <div class="wrapper">
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-tier primary">
+      <h3>Primary — used in real, linked projects/writing</h3>
+      <ul class="skill-tags">
+        {primary.map((skill) => <li class="skill-tag">{skill}</li>)}
+      </ul>
+    </div>
+
+    <div class="skills-tier">
+      <h3>Also used professionally</h3>
+      <ul class="skill-tags">
+        {secondary.map((skill) => <li class="skill-tag">{skill}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
