@@ -46,9 +46,12 @@ const projects = [
     title: "Cortex VM Analyzer",
     image: "images/cortex-vm.jpg",
     description:
-      "AI-augmented observability demo: synthetic VM metrics, rule-based anomaly detection, and an LLM-generated diagnostic narrative with an offline fallback, in an interactive Streamlit dashboard.",
+      "AI-based root cause analysis that compares an unhealthy VM's metrics -- down to the process level -- against a healthy peer to isolate a resource bottleneck, memory leak, or infra issue before app-level debugging.",
     tech: ["Python", "Streamlit", "OpenAI API", "Docker"],
-    links: [{ label: "View Code", href: "https://github.com/paraggupta10/cortex-vm-analyzer" }],
+    links: [
+      { label: "View Code", href: "https://github.com/paraggupta10/cortex-vm-analyzer" },
+      { label: "Read the Write-up", href: `${base}blog/finding-the-process-behind-a-noisy-vm/` },
+    ],
   },
   {
     title: "Lens: Multi-Agent Monitoring Assistant",
