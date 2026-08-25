@@ -1,48 +1,54 @@
 ---
-const primary = [
-  "Python",
-  "Kubernetes",
-  "Docker",
-  "Terraform",
-  "AWS",
-  "GCP",
-  "Ansible",
-  "Streamlit",
-  "OpenAI API",
-  "SQLite",
-  "Prometheus/Grafana-style observability",
-  "etcd",
-  "CentOS",
-  "Flannel",
-];
-
-const secondary = [
-  "Azure",
-  "Alibaba Cloud",
-  "OpenStack",
-  "Puppet",
-  "SaltStack",
-  "Jenkins",
-  "ArgoCD",
-  "Airflow",
-  "Kafka",
-  "Redis",
-  "ELK Stack",
-  "Vault",
-  "Istio",
-  "API Gateway",
-  "OpenVPN",
-  "Jaeger",
-  "OpenTelemetry",
-  "New Relic",
-  "Splunk",
-  "MySQL",
-  "PostgreSQL",
-  "MongoDB",
-  "Aerospike",
-  "Linux (Ubuntu/CentOS) administration",
-  "KVM/QEMU/Libvirt",
-  "Networking/DNS/SSH/system hardening",
+const categories = [
+  {
+    name: "Cloud & Infrastructure",
+    skills: [
+      "AWS",
+      "GCP",
+      "Azure",
+      "Alibaba Cloud",
+      "OpenStack",
+      "KVM/QEMU/Libvirt",
+      "CentOS",
+      "Linux (Ubuntu/CentOS) administration",
+      "Networking/DNS/SSH/system hardening",
+      "etcd",
+      "Flannel",
+      "Vault",
+      "OpenVPN",
+    ],
+  },
+  {
+    name: "Containers & Orchestration",
+    skills: ["Kubernetes", "Docker", "Istio", "API Gateway"],
+  },
+  {
+    name: "Configuration Management & IaC",
+    skills: ["Terraform", "Ansible", "Puppet", "SaltStack"],
+  },
+  {
+    name: "CI/CD & DevOps Automation",
+    skills: ["Jenkins", "ArgoCD", "Airflow"],
+  },
+  {
+    name: "Monitoring & Observability",
+    skills: [
+      "Prometheus/Grafana-style observability",
+      "New Relic",
+      "Splunk",
+      "ELK Stack",
+      "Jaeger",
+      "OpenTelemetry",
+    ],
+  },
+  {
+    name: "Databases & Messaging",
+    skills: ["MySQL", "PostgreSQL", "MongoDB", "Aerospike", "Redis", "SQLite", "Kafka"],
+  },
+  {
+    name: "Languages & AI Tooling",
+    skills: ["Python", "Streamlit", "OpenAI API"],
+  },
 ];
 ---
 
@@ -50,18 +56,15 @@ const secondary = [
   <div class="wrapper">
     <h2 class="section-title">Skills</h2>
 
-    <div class="skills-tier primary">
-      <h3>Primary — used in real, linked projects/writing</h3>
-      <ul class="skill-tags">
-        {primary.map((skill) => <li class="skill-tag">{skill}</li>)}
-      </ul>
-    </div>
-
-    <div class="skills-tier">
-      <h3>Also used professionally</h3>
-      <ul class="skill-tags">
-        {secondary.map((skill) => <li class="skill-tag">{skill}</li>)}
-      </ul>
-    </div>
+    {
+      categories.map((category) => (
+        <div class="skills-tier">
+          <h3>{category.name}</h3>
+          <ul class="skill-tags">
+            {category.skills.map((skill) => <li class="skill-tag">{skill}</li>)}
+          </ul>
+        </div>
+      ))
+    }
   </div>
 </section>

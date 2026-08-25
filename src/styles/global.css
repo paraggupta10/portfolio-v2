@@ -318,11 +318,6 @@ p {
   padding: 0.25em 0.6em;
 }
 
-.skills-tier.primary .skill-tag {
-  color: var(--color-accent-strong);
-  border-color: rgba(79, 184, 175, 0.35);
-}
-
 /* Projects */
 .project-grid {
   display: grid;
