@@ -20,7 +20,7 @@
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     monospace;
 
-  --max-width: 46rem;
+  --max-width: 68rem;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.75rem;
@@ -94,13 +94,6 @@ p {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--space-2);
-}
-
-/* Wider column for grid-based sections (projects) and the header nav,
-   which benefit from more horizontal room than the reading-width prose
-   sections use. */
-.wrapper-wide {
-  max-width: 68rem;
 }
 
 .section {
@@ -449,10 +442,15 @@ p {
 .site-header {
   padding-block: var(--space-2);
   border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(13, 17, 23, 0.82);
+  backdrop-filter: saturate(150%) blur(8px);
+  -webkit-backdrop-filter: saturate(150%) blur(8px);
 }
 
 .site-header .wrapper {
-  max-width: 68rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -488,13 +486,36 @@ p {
   flex-wrap: wrap;
 }
 
-.hero-photo {
-  width: 128px;
-  height: 128px;
-  border-radius: 50%;
-  object-fit: cover;
+.hero-photo-frame {
+  position: relative;
+  width: 200px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
   border: 1px solid var(--color-border);
+  box-shadow: 0 28px 44px rgba(0, 0, 0, 0.35);
   flex-shrink: 0;
+}
+
+.hero-photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent) 18%, transparent),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .hero-text h1 {

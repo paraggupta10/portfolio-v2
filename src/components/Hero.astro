@@ -6,13 +6,9 @@ const base = import.meta.env.BASE_URL;
 <section class="section" id="intro">
   <div class="wrapper">
     <div class="hero">
-      <img
-        class="hero-photo"
-        src={`${base}profile.jpg`}
-        alt="Photo of Parag Gupta"
-        width="128"
-        height="128"
-      />
+      <div class="hero-photo-frame">
+        <img class="hero-photo" src={`${base}profile.jpg`} alt="Photo of Parag Gupta" />
+      </div>
       <div class="hero-text">
         <h1>Parag Gupta</h1>
         <p class="hero-tagline">DevOps Engineer &middot; Site Reliability Engineer</p>
