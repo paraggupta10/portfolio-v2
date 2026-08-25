@@ -30,8 +30,8 @@
       "startDate": "2021-12-01",
       "endDate": null,
       "highlights": [
-        "Reduced MTTR by 40% by engineering an AI-powered Cortex metrics analyzer for anomaly detection and automated root cause analysis.",
-        "Built an NLP-driven platform that converts natural language commands into executable Ansible playbooks, featuring auto-validation and secure deployments.",
+        "Built Lens, a Google ADK-based multi-agent assistant that replaces manual Cortex metrics, Splunk log, and MongoDB slow-query/cluster investigation with a single chat interface, using automatic query routing and cross-agent collaboration for AI-driven root cause analysis.",
+        "Rolled out zero-code distributed tracing across a Java microservices platform on Kubernetes, and authored the onboarding runbook adopted org-wide as the standard integration pattern.",
         "Led tech stack consolidation across environments, achieving $376K in annual cloud savings.",
         "Developed modular Terraform components that automated multi-environment provisioning, cutting setup time from days to hours."
       ]
@@ -44,7 +44,7 @@
       "endDate": "2021-12-01",
       "highlights": [
         "Designed and deployed an on-premises Kubernetes cluster as a secure, multi-tenant CaaS platform, enabling teams to onboard quickly.",
-        "Modernized infrastructure monitoring and implemented Service Mesh to enable secure service discovery, and simplify application deployment workflows."
+        "Modernized infrastructure monitoring and implemented a service mesh to enable secure service discovery and simplify application deployment workflows."
       ]
     },
     {
@@ -77,7 +77,7 @@
       "endDate": "2017-12-01",
       "highlights": [
         "Designed and containerized application architecture for GRAILS and Angular apps, implementing CI/CD pipelines with Jenkins and orchestrating deployments using Kubernetes.",
-        "Built HA clusters with automated backups and DR pipelines, and centralized logging with the EFK stack."
+        "Built the highly-available Kubernetes cluster later documented in a published blog post, plus automated backups, DR pipelines, and centralized EFK logging."
       ]
     }
   ],
@@ -92,74 +92,61 @@
   ],
   "skills": [
     {
-      "name": "Primary",
+      "name": "Cloud & Infrastructure",
       "keywords": [
-        "Python",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
         "AWS",
         "GCP",
-        "Ansible",
-        "Streamlit",
-        "OpenAI API",
-        "SQLite",
-        "Prometheus/Grafana-style observability",
-        "etcd",
-        "CentOS",
-        "Flannel"
-      ]
-    },
-    {
-      "name": "Also used professionally",
-      "keywords": [
         "Azure",
         "Alibaba Cloud",
         "OpenStack",
-        "Puppet",
-        "SaltStack",
-        "Jenkins",
-        "ArgoCD",
-        "Airflow",
-        "Kafka",
-        "Redis",
-        "ELK Stack",
+        "KVM/QEMU/Libvirt",
+        "CentOS",
+        "Linux (Ubuntu/CentOS) administration",
+        "Networking/DNS/SSH/system hardening",
+        "etcd",
+        "Flannel",
         "Vault",
-        "Istio",
-        "API Gateway",
-        "OpenVPN",
-        "Jaeger",
-        "OpenTelemetry",
+        "OpenVPN"
+      ]
+    },
+    {
+      "name": "Containers & Orchestration",
+      "keywords": ["Kubernetes", "Docker", "Istio", "API Gateway"]
+    },
+    {
+      "name": "Configuration Management & IaC",
+      "keywords": ["Terraform", "Ansible", "Puppet", "SaltStack"]
+    },
+    {
+      "name": "CI/CD & DevOps Automation",
+      "keywords": ["Jenkins", "ArgoCD", "Airflow"]
+    },
+    {
+      "name": "Monitoring & Observability",
+      "keywords": [
+        "Prometheus/Grafana-style observability",
         "New Relic",
         "Splunk",
-        "MySQL",
-        "PostgreSQL",
-        "MongoDB",
-        "Aerospike",
-        "Linux (Ubuntu/CentOS) administration",
-        "KVM/QEMU/Libvirt",
-        "Networking/DNS/SSH/system hardening"
+        "ELK Stack",
+        "Jaeger",
+        "OpenTelemetry"
       ]
+    },
+    {
+      "name": "Databases & Messaging",
+      "keywords": ["MySQL", "PostgreSQL", "MongoDB", "Aerospike", "Redis", "SQLite", "Kafka"]
+    },
+    {
+      "name": "Languages & AI Tooling",
+      "keywords": ["Python", "Streamlit", "OpenAI API", "MCP"]
     }
   ],
   "projects": [
     {
-      "name": "Cortex VM Analyzer",
-      "description": "AI-augmented observability demo: synthetic VM metrics, rule-based anomaly detection, and an LLM-generated diagnostic narrative with an offline fallback, in an interactive Streamlit dashboard.",
-      "keywords": ["Python", "Streamlit", "OpenAI API", "Docker"],
-      "url": "https://github.com/paraggupta10/cortex-vm-analyzer"
-    },
-    {
-      "name": "Lens: Multi-Agent Monitoring Assistant",
-      "description": "Natural-language investigation console over synthetic telemetry: coordinator routing, dual basic/expert model tiers, and autonomous cross-agent collaboration, with a full offline rule-based fallback.",
-      "keywords": ["Python", "Streamlit", "OpenAI API", "Multi-Agent"],
-      "url": "https://github.com/paraggupta10/lens"
-    },
-    {
-      "name": "Infrastructure as Code",
-      "description": "Published, public Terraform module that declaratively manages MongoDB collection indexes from a YAML file - filling a real gap left by the official Atlas provider - with unit tests, a live-database integration test, and CI on every push.",
-      "keywords": ["Terraform", "Python", "MongoDB", "GitHub Actions"],
-      "url": "https://github.com/paraggupta10/terraform-mongodbatlas-indexes"
+      "name": "AIOps Root Cause Analysis (Patent Pending)",
+      "description": "AI-powered system that fuses metrics, logs, and traces into unified structures for intelligent root cause analysis with continuous learning capabilities.",
+      "keywords": ["AI/ML", "Graph Neural Networks", "Bayesian Networks", "Patent"],
+      "url": "https://paraggupta10.github.io/portfolio-v2/blog/filing-my-first-patent-application/"
     },
     {
       "name": "Kubernetes HA Cluster",
@@ -168,17 +155,37 @@
       "url": "https://www.tothenew.com/blog/how-to-setup-kubernetes-master-ha-on-centos/"
     },
     {
+      "name": "Infrastructure as Code",
+      "description": "Published, public Terraform module that declaratively manages MongoDB collection indexes from a YAML file - filling a real gap left by the official Atlas provider - with unit tests, a live-database integration test, and CI on every push.",
+      "keywords": ["Terraform", "Python", "MongoDB", "GitHub Actions"],
+      "url": "https://github.com/paraggupta10/terraform-mongodbatlas-indexes"
+    },
+    {
       "name": "Distributed Tracing Platform Rollout",
       "description": "Built the reference implementation and onboarding runbook for zero-code distributed tracing across a Java microservices platform, adopted org-wide as the standard integration pattern.",
-      "keywords": ["OpenTelemetry", "Kubernetes", "Grafana Tempo", "GitOps"]
-    }
-  ],
-  "awards": [
+      "keywords": ["OpenTelemetry", "Kubernetes", "Grafana Tempo", "GitOps"],
+      "url": "https://paraggupta10.github.io/portfolio-v2/blog/rolling-out-zero-code-distributed-tracing/"
+    },
     {
-      "title": "Rising Star Award",
-      "summary": "Received for building Netbox, a custom IP/resource tracking tool that improved data center manageability."
+      "name": "Cortex VM Analyzer",
+      "description": "AI-based root cause analysis that compares an unhealthy VM's metrics -- down to the process level -- against a healthy peer to isolate a resource bottleneck, memory leak, or infra issue before app-level debugging.",
+      "keywords": ["Python", "Streamlit", "OpenAI API", "Docker"],
+      "url": "https://github.com/paraggupta10/cortex-vm-analyzer"
+    },
+    {
+      "name": "Lens: Multi-Agent Monitoring Assistant",
+      "description": "Single natural-language interface replacing manual metrics/logs/database investigation across separate tools: coordinator-based routing and autonomous cross-agent collaboration, built on Google's Agent Development Kit (ADK) and not locked to one LLM provider.",
+      "keywords": ["Python", "Google ADK", "LiteLLM", "Multi-Agent"],
+      "url": "https://github.com/paraggupta10/lens"
+    },
+    {
+      "name": "Cloud Cost Optimization",
+      "description": "Reserved-capacity planning for DynamoDB, traffic-aware rightsizing for Aerospike, and a unified multi-cloud cost dashboard -- three initiatives covered in a full write-up.",
+      "keywords": ["AWS", "Azure", "DynamoDB", "Aerospike"],
+      "url": "https://paraggupta10.github.io/portfolio-v2/blog/cloud-cost-optimization-three-initiatives/"
     }
   ],
+  "awards": [],
   "meta": {
     "canonical": "https://raw.githubusercontent.com/jsonresume/resume-schema/master/schema.json",
     "version": "v1.0.0"

@@ -1,4 +1,5 @@
 ---
+const base = import.meta.env.BASE_URL;
 ---
 
 <section class="section" id="achievements">
@@ -6,19 +7,10 @@
     <h2 class="section-title">Key Achievements</h2>
 
     <div class="achievement">
-      <h3>$500K+ Cloud Savings</h3>
+      <h3><a href={`${base}blog/cloud-cost-optimization-three-initiatives/`}>$500K+ Cloud Savings</a></h3>
       <p>
         Delivered cumulative cost optimizations across Adobe, Tokopedia, and
         Paytm through automation, rightsizing, and infra audits.
-      </p>
-    </div>
-
-    <div class="achievement">
-      <h3>Award-Winning Innovation</h3>
-      <p>
-        Received Rising Star Award for deploying and customizing NetBox, an
-        open-source IPAM/DCIM tool, to modernize data center IP and resource
-        tracking.
       </p>
     </div>
 
@@ -37,7 +29,7 @@
     </div>
 
     <div class="achievement">
-      <h3>Patent Pending</h3>
+      <h3><a href={`${base}blog/filing-my-first-patent-application/`}>Patent Pending</a></h3>
       <p>
         USPTO application filed Sept 2025 for an AI-driven observability
         root-cause-analysis system that fuses multi-modal telemetry data with

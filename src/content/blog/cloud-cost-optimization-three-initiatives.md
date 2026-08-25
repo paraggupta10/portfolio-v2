@@ -56,7 +56,7 @@ performance. The only thing that actually moved that conversation was
 sharing complete end-to-end benchmark and load-test results before any
 change shipped -- not summaries, the full data. The program is still
 rolling out org-wide, but for one major consuming team alone it has already
-delivered roughly $140K in annual savings.
+delivered roughly $40K in annual savings.
 
 ## Seeing real spend across a fragmented stack
 
