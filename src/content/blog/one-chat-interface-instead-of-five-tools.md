@@ -54,24 +54,25 @@ trace rather than hidden behind a single opaque answer.
 
 The interesting engineering problem here isn't "call an LLM" — it's the
 multi-agent shape around it: a coordinator, a set of specialist agents
-with clearly scoped responsibilities, and a narrow, capped protocol for
-one agent to consult another (a single hop, so an investigation can't
-spiral into an uncontrolled chain of agents calling agents). That's the
-same general pattern used by multi-agent frameworks like Google's Agent
-Development Kit (ADK). Lens reimplements the pattern from scratch on
-top of plain function-calling rather than depending on any specific
-agent framework, which also means it isn't tied to one model provider:
-anything that supports tool/function calling — OpenAI, Claude Sonnet,
-or otherwise — can sit behind the same coordinator and agent structure
-without changing the architecture itself.
+with clearly scoped responsibilities, and a protocol for one agent to
+consult another for corroborating evidence. Lens is built directly on
+Google's Agent Development Kit (ADK): the coordinator and every
+specialist are real ADK agents, coordinator routing uses ADK's native
+sub-agent transfer mechanism, and cross-agent consultation uses ADK's
+`AgentTool` to let one specialist call another. The model layer runs
+through ADK's LiteLLM integration, so which LLM every agent uses is a
+single config value — swapping from OpenAI to Claude Sonnet or a Gemini
+model needs no code changes.
 
-## The fallback layer, briefly
+## The trade-off: no offline fallback anymore
 
-Every layer — routing, each agent's investigation, and cross-agent
-collaboration — also has a deterministic, non-AI path underneath it, so
-a missing or misbehaving model call degrades a single answer instead of
-taking down the whole investigation. That was a smaller design decision
-than the architecture above, but a useful one: it meant the entire
-multi-agent flow was fully testable without live API access, and it
-kept the AI layer honestly scoped as an enhancement rather than a
-single point of failure.
+An earlier version of this project had a hard requirement that every
+layer — routing, each agent's investigation, and cross-agent
+collaboration — work with zero AI calls, via a deterministic rule-based
+path underneath each one. Rebuilding on ADK's real agent runtime meant
+giving that up: routing, tool selection, and the final answer are all
+genuine model calls now, so a working LLM API key is required for Lens
+to do anything at all. That's a real loss along one dimension — it can
+no longer demo with no API key configured — traded for a smaller, more
+honest codebase that runs on a real agent framework instead of
+reimplementing a piece of what one already does well.
